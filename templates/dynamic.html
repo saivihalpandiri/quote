@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: sans-serif; }
+        .header { text-align: center; border-bottom: 2px solid #ccc; padding-bottom: 20px;}
+        .section { margin-top: 20px; }
+        .row { display: flex; justify-content: space-between; padding: 5px 0;}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Solar Quote: {{ quote.quote_number }}</h1>
+        <p>Generated for {{ quote.customer_name }} ({{ quote.customer_email }})</p>
+    </div>
+    
+    <div class="section">
+        <h3>System Details</h3>
+        <div class="row"><span>Size (kW):</span> <span>{{ quote.kw_size }}</span></div>
+        <div class="row"><span>Pricing Version:</span> <span>{{ quote.pricing_version_id }}</span></div>
+    </div>
+    
+    <div class="section">
+        <h3>Pricing Breakdown</h3>
+        <div class="row"><span>Base Price:</span> <span>${{ "%.2f"|format(quote.base_price) }}</span></div>
+        <div class="row"><span>Structure Cost:</span> <span>${{ "%.2f"|format(quote.structure_cost) }}</span></div>
+        <div class="row"><span>Optional Items Cost:</span> <span>${{ "%.2f"|format(quote.optional_items_cost) }}</span></div>
+        <div class="row"><span>Subtotal:</span> <span>${{ "%.2f"|format(quote.subtotal) }}</span></div>
+        <div class="row"><span>Discount:</span> <span>-${{ "%.2f"|format(quote.discount_amount) }} ({{ "%.2f"|format(quote.discount_percent) }}%)</span></div>
+        <div class="row"><span>GST:</span> <span>${{ "%.2f"|format(quote.gst_amount) }}</span></div>
+        <div class="row"><span>Subsidy:</span> <span>-${{ "%.2f"|format(quote.subsidy_amount) }}</span></div>
+        <hr>
+        <div class="row" style="font-weight: bold; font-size: 1.2em;">
+            <span>Final Amount:</span> <span>${{ "%.2f"|format(quote.final_amount) }}</span>
+        </div>
+    </div>
+    
+    <div class="section">
+        <h3>Financial Analysis</h3>
+        <div class="row"><span>Estimated Annual Savings:</span> <span>${{ "%.2f"|format(quote.annual_savings) }}</span></div>
+        <div class="row"><span>Estimated Payback Period:</span> <span>{{ "%.1f"|format(quote.payback_period) }} years</span></div>
+    </div>
+</body>
+</html>
